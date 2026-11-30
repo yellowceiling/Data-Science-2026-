@@ -592,7 +592,7 @@ include in your summaries,* and justify why!
 ``` r
 ## TASK: Compute mean and sd for cases_per100k and deaths_per100k
 df_normalized %>%
-  
+  filter(date == "2021-01-04") %>%
   summarize(
     mean_cases = mean(cases_per100k, na.rm = TRUE),
     mean_deaths = mean(deaths_per100k, na.rm = TRUE),
@@ -604,13 +604,15 @@ df_normalized %>%
     ## # A tibble: 1 × 4
     ##   mean_cases mean_deaths sd_cases sd_deaths
     ##        <dbl>       <dbl>    <dbl>     <dbl>
-    ## 1      9975.        174.    8449.      159.
+    ## 1      6806.        119.    2793.      87.2
 
 - Which rows did you pick?
-  - All of the rows except the one that has all of the NA values.
+  - Rows during the day 1/4/2021, while ignoring the NA values.
 - Why?
   - The NA values mess up the calculations and cause the calculations to
     return nothing because it can not make sense of the data.
+  - I picked the day 1/4/2021 because there are only specific days in
+    the data set and I wanted to see the statistics for that day.
 
 ### **q7** Find and compare the top 10
 
@@ -721,8 +723,7 @@ df_normalized %>%
 - Because the number of cases in Loving is bigger than the population,
   it looks really interesting in comparison to everything else because
   it stands out on top despite having a relatively small amount of
-  cases. All of the values seem to be a bit larger than what I am seeing
-  outputted by the table? I don’t know why that is happening.
+  cases.
 - When did these “largest values” occur?
   - Texas, Georgia, Alaska, Colorado, South Dakota
 
@@ -895,6 +896,14 @@ Interesting findings:
   wealthiest county in Massachusetts so it’s possible the lower death
   rates was due to people in Nantucket having better access to
   healthcare and treatment options.
+
+- The deaths graph is also interesting because the counts are supposed
+  to be cumulative, but clearly the line plotted goes back to zero which
+  should not happen once at least 1 death has occured. During the
+  pandemic, the counts for deaths and cases were sometimes revised, so
+  it’s possible that the discrepancies in this data are either due to
+  mismatched reporting of death counts, or attempts to fix death counts
+  without properly ensuring that all the data was fixed.
 
 ### Aside: Some visualization tricks
 
