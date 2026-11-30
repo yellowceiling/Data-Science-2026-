@@ -1,7 +1,7 @@
 US Income
 ================
-(Your name here)
-202X-XX-XX
+Sascha Jalinous
+2026
 
 - [Grading Rubric](#grading-rubric)
   - [Individual](#individual)
@@ -605,8 +605,15 @@ df_data %>%
     aes(population_estimate, income_SE)
   ) +
   geom_point() +
-  scale_x_log10()
+  scale_x_log10() +
+  scale_y_log10() +
+  geom_smooth()
 ```
+
+    ## `geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = "cs")'
+
+    ## Warning: Removed 814 rows containing non-finite outside the scale range
+    ## (`stat_smooth()`).
 
     ## Warning: Removed 814 rows containing missing values or values outside the scale range
     ## (`geom_point()`).
@@ -619,7 +626,13 @@ df_data %>%
   this trend exist?
   - As population increases, standard error becomes more precise. This
     trend might exist because the closer you get to portraying the full
-    population in your data, the less error you tend to have.
+    population in your data, the less error there might be, but it is
+    not always true because error is based on county sample size and not
+    the population percentage. Large counties with smaller sample sizes
+    can have smaller standard error while smaller counties with larger
+    sample sizes might have larger standard errors so while increasing
+    sample size may sometimes help reduce standard error, it is not
+    always the case.
 - What does this *overall* trend tell you about the relative ease of
   studying small vs large counties?
   - It is relatively easier to study larger counties because there are
@@ -690,6 +703,41 @@ df_data %>%
   #scale_x_log10() +
   #facet_wrap(~county)
 ```
+
+``` r
+df_data %>%
+  filter(str_detect(geographic_area_name, "Massachusetts")) %>%
+  mutate(
+    county = str_remove(geographic_area_name, " County,.*$"),
+    county = fct_reorder(county, income_estimate)
+  ) %>%
+  filter(county == "Middlesex" | county == "Norfolk" | county == "Worcester") %>%
+  ggplot(
+    aes(x = county, y = income_estimate, color = category)
+  ) +
+  geom_point() +
+  # scale_fill_brewer(
+  #   palette = "Paired"
+  # ) +
+  theme_minimal()
+```
+
+    ## Warning: There was 1 warning in `mutate()`.
+    ## ℹ In argument: `county = fct_reorder(county, income_estimate)`.
+    ## Caused by warning:
+    ## ! `fct_reorder()` removing 2 missing values.
+    ## ℹ Use `.na_rm = TRUE` to silence this message.
+    ## ℹ Use `.na_rm = FALSE` to preserve NAs.
+
+![](c09-income-assignment_files/figure-gfm/unnamed-chunk-1-1.png)<!-- -->
+
+**Question**:
+
+- What are the differences in income between Worcester, Middlesex, and
+  Norfolk county? I am interested in this question because these are the
+  three counties I have lived in and I am curious what the differences
+  are between them and if what I know to be true is actually backed up
+  by real data.
 
 **Observations**:
 
