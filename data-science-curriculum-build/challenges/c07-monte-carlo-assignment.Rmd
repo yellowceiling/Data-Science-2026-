@@ -118,7 +118,10 @@ Pick a sample size $n$ and generate $n$ points *uniform randomly* in the square 
 ```{r q1-task}
 ## TASK: Choose a sample size and generate samples
 n <- 100 # Choose a sample size
-df_q1 <- tibble(x = runif(n, min = 0, max = 1), y = runif(n, min = 0, max = 1)) # Generate the data
+df_q1 <- tibble(
+  x = runif(n, min = 0, max = 1), 
+  y = runif(n, min = 0, max = 1)
+  ) # Generate the data
 
 #runif
 ```

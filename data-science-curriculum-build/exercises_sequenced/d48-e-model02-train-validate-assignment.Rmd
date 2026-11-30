@@ -22,6 +22,7 @@ library(broom)
 We'll look at two cases: First a simple problem studying polynomials, then a more realistic case using the `diamonds` dataset.
 
 ## Illustrative Case: Polynomial Regression
+
 <!-- -------------------------------------------------- -->
 
 To illustrate the ideas behind the test-validate framework, let's study a very simple problem: Fitting a polynomial. The following code sets up this example.
@@ -68,7 +69,7 @@ where the $\beta_i$ are coefficients, and $x^0 = 1$ is a constant.
 
 The following code fits a polynomial of degree 2 to the available data `df_measurements`.
 
-### __q1__ Run the following code and inspect the (visual) results. Describe whether the model (`Predicted`) captures the "trends" in the measured data (black dots).
+### **q1** Run the following code and inspect the (visual) results. Describe whether the model (`Predicted`) captures the "trends" in the measured data (black dots).
 
 ```{r q1-task}
 ## NOTE: No need to edit this code; run and inspect
@@ -104,7 +105,7 @@ This phenomenon is called [*underfitting*](https://en.wikipedia.org/wiki/Overfit
 
 Let's increase the polynomial order and re-fit the data to try to solve the underfitting problem.
 
-### __q2__ Copy the code from above to fit a `degree = 17` polynomial to the measurements.
+### **q2** Copy the code from above to fit a `degree = 17` polynomial to the measurements.
 
 ```{r q2-task}
 ## TASK: Fit a high-degree polynomial to df_measurements
@@ -146,7 +147,7 @@ Quantities such as polynomial order that control model flexibility are called [h
 
 However, if we try to set the hyperparameters based on the *training error*, we're going to make some bad choices. The next task gives us a hint why.
 
-### __q3__ Compute the `mse` for the 2nd and high-degree polynomial models on `df_measurements`. Which model has the lower error? Which hyperparameter value (polynomial degree) would you choose, based *solely* on these numbers?
+### **q3** Compute the `mse` for the 2nd and high-degree polynomial models on `df_measurements`. Which model has the lower error? Which hyperparameter value (polynomial degree) would you choose, based *solely* on these numbers?
 
 *Hint*: We learned how to do this in `e-stat11-models-intro`.
 
@@ -235,7 +236,7 @@ df_sweep <-
 
 In the next task, you will compare the resulting error metrics.
 
-### __q4__ Inspect the results of the degree sweep, and answer the questions below.
+### **q4** Inspect the results of the degree sweep, and answer the questions below.
 
 ```{r q4-task}
 ## NOTE: No need to edit; inspect and write your observations
@@ -270,6 +271,7 @@ We've seen a few ideas:
 - To set hyperparameter values, we are better off "holding out" a *validation set* from our data, and using the *validation error* to make model decisions.
 
 ## More Challenging Case: Modeling Diamond Prices
+
 <!-- -------------------------------------------------- -->
 
 Above we made our model more flexible by changing the polynomial order. For instance, a 2nd-order polynomial model would be
@@ -316,7 +318,7 @@ fit_full <-
   )
 ```
 
-### __q5__ Build your own model!
+### **q5** Build your own model!
 
 Choose which predictors to include by modifying the `formula` argument below. Use the validation data to help guide your choice. Answer the questions below.
 
@@ -345,7 +347,7 @@ mse(fit_full, diamonds_validate)
 
 One last thing: Note above that I first *randomized* the diamonds before selecting training and validation data. *This is really important!* Let's see what happens if we *don't randomize* the data before splitting:
 
-### __q6__ Visualize a histogram for the prices of `diamonds_train_bad` and `diamonds_validate_bad`. Answer the questions below.
+### **q6** Visualize a histogram for the prices of `diamonds_train_bad` and `diamonds_validate_bad`. Answer the questions below.
 
 ```{r q6-task}
 ## NOTE: No need to edit this part
@@ -366,7 +368,9 @@ diamonds_validate_bad <-
 - What effect would it have to train on `diamonds_test_bad` and then predict on `diamonds_validate_bad`?
 
 <!-- include-exit-ticket -->
+
 # Exit Ticket
+
 <!-- -------------------------------------------------- -->
 
 Once you have completed this exercise, make sure to fill out the **exit ticket survey**, [linked here](https://docs.google.com/forms/d/e/1FAIpQLSeuq2LFIwWcm05e8-JU84A3irdEL7JkXhMq5Xtoalib36LFHw/viewform?usp=pp_url&entry.693978880=e-model02-train-validate-assignment.Rmd).

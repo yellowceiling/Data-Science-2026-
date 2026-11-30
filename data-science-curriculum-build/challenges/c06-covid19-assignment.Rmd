@@ -360,9 +360,10 @@ df_normalized %>%
 ```
 
 - Which rows did you pick?
-  - All of the rows except the one that has all of the NA values.
+  - Rows during the day 1/4/2021, while ignoring the NA values.
 - Why?
   - The NA values mess up the calculations and cause the calculations to return nothing because it can not make sense of the data.
+  - I picked the day 1/4/2021 because there are only specific days in the data set and I wanted to see the statistics for that day.
 
 ### **q7** Find and compare the top 10
 
@@ -397,7 +398,7 @@ df_normalized %>%
 
 **Observations**:
 
-- Because the number of cases in Loving is bigger than the population, it looks really interesting in comparison to everything else because it stands out on top despite having a relatively small amount of cases. All of the values seem to be a bit larger than what I am seeing outputted by the table? I don't know why that is happening.
+- Because the number of cases in Loving is bigger than the population, it looks really interesting in comparison to everything else because it stands out on top despite having a relatively small amount of cases.
 - When did these "largest values" occur?
   - Texas, Georgia, Alaska, Colorado, South Dakota
 
