@@ -24,7 +24,7 @@ Unlike exercises, **challenges will be graded**. The following rubrics define ho
 <!-- ------------------------- -->
 
 | Category | Needs Improvement | Satisfactory |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | Effort | Some task **q**'s left unattempted | All task **q**'s attempted |
 | Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
 | Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
@@ -117,7 +117,8 @@ Pick a sample size $n$ and generate $n$ points *uniform randomly* in the square 
 
 ```{r q1-task}
 ## TASK: Choose a sample size and generate samples
-n <- 100 # Choose a sample size
+set.seed(101)
+n <- 1000 # Choose a sample size
 df_q1 <- tibble(
   x = runif(n, min = 0, max = 1), 
   y = runif(n, min = 0, max = 1)
@@ -239,6 +240,7 @@ Complete the code below to perform a bootstrap resample of your $\pi$ estimate. 
 
 ```{r q4-task}
 ## TASK: Finish the code below
+set.seed(101)
 df_q4 <- 
   df_q1 %>% 
   bootstraps(., times = 1000) %>% 
@@ -262,7 +264,7 @@ df_q4 %>%
 *Observations*
 
 - What is a range of plausible values, based on the sampling distribution you've generated?
-  - 2.7 - 3.3
+  - 3.0 - 3.25
 
 ### **q5** Bootstrap percentile confidence interval
 
@@ -294,9 +296,9 @@ Compute a CLT-based confidence interval for $\pi$ at the 95% confidence level (`
 df_q1 %>%
   summarize(
     lo_q1 = mean(stat(x, y)) -
-      qnorm(1 - (1 - 0.95) / 2) * sd(stat(x, y)) / sqrt(100),
+      qnorm(1 - (1 - 0.95) / 2) * sd(stat(x, y)) / sqrt(1000),
     hi_q1 = mean(stat(x, y)) +
-      qnorm(1 - (1 - 0.95) / 2) * sd(stat(x, y)) / sqrt(100)
+      qnorm(1 - (1 - 0.95) / 2) * sd(stat(x, y)) / sqrt(1000)
   )
 ```
 
@@ -308,8 +310,8 @@ df_q1 %>%
 - How closely do your bootstrap CI and CLT CI agree?
   - They are extremely close together.
 - Comment on the width of your CI(s). Would your estimate of $\pi$ be good enough for roughly estimating an area (e.g., to buy enough paint for an art project)? Would your estimate of $\pi$ be good enough for precisely calculating a trajectory (e.g., sending a rocket into orbit)?
-  - It would be good enough for a rough estimate because the upper bound is greater than 3.14 by 0.16, while the lower bound is lesser by 0.54. An art project I can't lie is not very high stakes in this specific manner.
-  - This is not good enough for a precise estimate. The value itself is super small (only 3.14) which means that for calculations requiring very tight precision, the lower bound being 0.54 off is too different to comfortably use this estimate for something like sending a rocket into orbit.
+  - It would be good enough for a rough estimate because the upper bound is greater than 3.14 by 0.06, while the lower bound is lesser by 0.15. An art project I can't lie is not very high stakes in this specific manner.
+  - This is not good enough for a precise estimate. The value itself is super small (only 3.14) which means that for calculations requiring very tight precision, the lower bound being 0.15 off is too different to comfortably use this estimate for something like sending a rocket into orbit.
 - What would be a *valid* way to make your CI more narrow?
   - More samples would probably help narrow down the CI.
 

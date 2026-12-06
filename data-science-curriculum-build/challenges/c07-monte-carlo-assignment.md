@@ -198,8 +198,12 @@ square $x \in [0, 1]$ and $y \in [0, 1]$.
 
 ``` r
 ## TASK: Choose a sample size and generate samples
-n <- 100 # Choose a sample size
-df_q1 <- tibble(x = runif(n, min = 0, max = 1), y = runif(n, min = 0, max = 1)) # Generate the data
+set.seed(101)
+n <- 1000 # Choose a sample size
+df_q1 <- tibble(
+  x = runif(n, min = 0, max = 1), 
+  y = runif(n, min = 0, max = 1)
+  ) # Generate the data
 
 #runif
 ```
@@ -325,7 +329,7 @@ df_q3
     ## # A tibble: 1 × 1
     ##   pi_est
     ##    <dbl>
-    ## 1    3.2
+    ## 1    3.1
 
 Use the following to check that you’ve used the correct variable names.
 (NB. This does not check correctness.)
@@ -374,6 +378,7 @@ estimate. Answer the questions below.
 
 ``` r
 ## TASK: Finish the code below
+set.seed(101)
 df_q4 <- 
   df_q1 %>% 
   bootstraps(., times = 1000) %>% 
@@ -402,7 +407,7 @@ df_q4 %>%
 
 - What is a range of plausible values, based on the sampling
   distribution you’ve generated?
-  - 2.7 - 3.3
+  - 3.0 - 3.25
 
 ### **q5** Bootstrap percentile confidence interval
 
@@ -427,7 +432,7 @@ df_q5
     ## # A tibble: 1 × 2
     ##   pi_lo pi_up
     ##   <dbl> <dbl>
-    ## 1  2.88  3.48
+    ## 1  3.00  3.20
 
 ### **q6** CLT confidence interval
 
@@ -446,16 +451,16 @@ done something *wrong* in one of the tasks….
 df_q1 %>%
   summarize(
     lo_q1 = mean(stat(x, y)) -
-      qnorm(1 - (1 - 0.95) / 2) * sd(stat(x, y)) / sqrt(100),
+      qnorm(1 - (1 - 0.95) / 2) * sd(stat(x, y)) / sqrt(1000),
     hi_q1 = mean(stat(x, y)) +
-      qnorm(1 - (1 - 0.95) / 2) * sd(stat(x, y)) / sqrt(100)
+      qnorm(1 - (1 - 0.95) / 2) * sd(stat(x, y)) / sqrt(1000)
   )
 ```
 
     ## # A tibble: 1 × 2
     ##   lo_q1 hi_q1
     ##   <dbl> <dbl>
-    ## 1  2.88  3.52
+    ## 1  3.00  3.20
 
 **Observations**:
 
@@ -470,12 +475,12 @@ df_q1 %>%
   precisely calculating a trajectory (e.g., sending a rocket into
   orbit)?
   - It would be good enough for a rough estimate because the upper bound
-    is greater than 3.14 by 0.16, while the lower bound is lesser by
-    0.54. An art project I can’t lie is not very high stakes in this
+    is greater than 3.14 by 0.06, while the lower bound is lesser by
+    0.15. An art project I can’t lie is not very high stakes in this
     specific manner.
   - This is not good enough for a precise estimate. The value itself is
     super small (only 3.14) which means that for calculations requiring
-    very tight precision, the lower bound being 0.54 off is too
+    very tight precision, the lower bound being 0.15 off is too
     different to comfortably use this estimate for something like
     sending a rocket into orbit.
 - What would be a *valid* way to make your CI more narrow?
