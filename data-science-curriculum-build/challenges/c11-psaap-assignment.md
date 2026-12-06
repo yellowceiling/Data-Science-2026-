@@ -169,7 +169,9 @@ df_psaap %>%
 
 **Observations**:
 
-- (Take notes here!)
+- There are many columns represent different inputs of the simulation.
+- The x values are either 0.25, 0.5, or 0.75.
+- The idx values reset every time the x value changes.
 
 The important variables in this dataset are:
 
@@ -356,14 +358,14 @@ df_psaap %>%
   - idx, avg_q, avg_T, rms_T. These are metadata and outputs. They are
     important to leave out because they are not effective predictors.
 - Which inputs are *statistically significant*, according to the model?
-  - x, L, W, U_0, d_p, l_0
+  - x, L, W, U_0, C_fp, d_p, l_0
 - What is the regression coefficient for `x`? What about the regression
   coefficient for `T_f`?
-  - Estimate for x is -3.03e-03
+  - Estimate for x is 1.018323e+00
   - Estimate for T_f is -3.79e-04
 - What is the standard deviation of `x` in `df_psaap`? What about the
   standard deviation of `T_f`?
-  - The sd of x is 38.94204 and the sd of T_f is 0.2805121.
+  - The sd of x is 0.2805121 and the sd of T_f is 38.94204.
 - How do these standard deviations relate to the regression coefficients
   for `x` and `T_f`?
   - The one with the larger p value (x) corresponds to a higher standard
@@ -669,7 +671,9 @@ rsquare(fit_q6, df_train)
     between 1.45685 and 2.296426.
 - Are there any other recommendations you would provide?
   - The prediction fit is 1.876638 so I would recommend keeping closer
-    to that value than the far ends of the predicted range.
+    to that value than the far ends of the predicted range. Another
+    recommendation would be to control the variables more tightly to
+    have a more accurate model.
 
 *Bonus*: One way you could take this analysis further is to recommend
 which other variables the design team should tightly control. You could

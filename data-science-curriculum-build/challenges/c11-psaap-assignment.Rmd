@@ -80,7 +80,9 @@ df_psaap %>%
 
 **Observations**:
 
-- (Take notes here!)
+- There are many columns represent different inputs of the simulation.
+- The x values are either 0.25, 0.5, or 0.75.
+- The idx values reset every time the x value changes.
 
 The important variables in this dataset are:
 
@@ -202,12 +204,12 @@ df_psaap %>%
 - Which columns are excluded in the model formula above? What categories do these belong to? Why are these important quantities to leave out of the model?
   - idx, avg_q, avg_T, rms_T. These are metadata and outputs. They are important to leave out because they are not effective predictors.
 - Which inputs are *statistically significant*, according to the model?
-  - x, L, W, U_0, d_p, l_0
+  - x, L, W, U_0, C_fp, d_p, l_0
 - What is the regression coefficient for `x`? What about the regression coefficient for `T_f`?
-  - Estimate for x is -3.03e-03
+  - Estimate for x is 1.018323e+00
   - Estimate for T_f is -3.79e-04
 - What is the standard deviation of `x` in `df_psaap`? What about the standard deviation of `T_f`?
-  - The sd of x is 38.94204 and the sd of T_f is 0.2805121.
+  - The sd of x is 0.2805121 and the sd of T_f is 38.94204.
 - How do these standard deviations relate to the regression coefficients for `x` and `T_f`?
   - The one with the larger p value (x) corresponds to a higher standard deviation, while the one with the smaller p (T_f) value corresponds to a lower standard deviation.
 - Note that literally *all* of the inputs above have *some* effect on the output `T_norm`; so they are all "significant" in that sense. What does this tell us about the limitations of statistical significance for interpreting regression coefficients?
@@ -399,7 +401,7 @@ rsquare(fit_q6, df_train)
 - What interval for `T_norm` would you recommend the design team to plan around?
   - Based on the pred_lwr and the pred_upr, I would recommend a T_norm between 1.45685 and 2.296426.
 - Are there any other recommendations you would provide?
-  - The prediction fit is 1.876638 so I would recommend keeping closer to that value than the far ends of the predicted range.
+  - The prediction fit is 1.876638 so I would recommend keeping closer to that value than the far ends of the predicted range. Another recommendation would be to control the variables more tightly to have a more accurate model.
 
 *Bonus*: One way you could take this analysis further is to recommend which other variables the design team should tightly control. You could do this by fixing values in `df_design` and adding them to the model. An exercise you could carry out would be to systematically test the variables to see which ones the design team should more tightly control.
 
